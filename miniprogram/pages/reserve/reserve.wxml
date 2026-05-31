@@ -1,0 +1,72 @@
+<view class="container">
+  <view wx:if="{{room}}" class="room-brief">
+    <text class="brief-name">{{room.name}}</text>
+    <text class="brief-info">{{room.location}} · {{room.capacity}}人</text>
+    <text class="brief-time">可预约 {{room.available_time_start}} - {{room.available_time_end}}</text>
+    <view wx:if="{{room.need_approval}}" class="brief-approval">⚠️ 此会议室预约需要审批</view>
+  </view>
+
+  <view wx:if="{{!isLoggedIn}}" class="login-section">
+    <text class="login-tip">预约需要先登录</text>
+    <button class="login-btn" bindtap="onLogin">微信登录</button>
+  </view>
+
+  <view wx:else class="form-section">
+    <view class="user-info">
+      <text class="section-title">预约人信息</text>
+      <view class="info-row">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{user.real_name || user.nick_name || '未设置'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">电话</text>
+        <text class="info-value">{{user.phone || '未设置'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">邮箱</text>
+        <text class="info-value">{{user.email || '未设置（影响邮件通知）'}}</text>
+      </view>
+    </view>
+
+    <view class="form-title">预约信息</view>
+
+    <view class="form-item">
+      <text class="form-label">预约日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="form-picker">
+          <text wx:if="{{date}}">{{date}}</text>
+          <text wx:else class="placeholder">请选择日期</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">开始时间</text>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="form-picker">
+          <text wx:if="{{startTime}}">{{startTime}}</text>
+          <text wx:else class="placeholder">请选择开始时间</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">结束时间</text>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="form-picker">
+          <text wx:if="{{endTime}}">{{endTime}}</text>
+          <text wx:else class="placeholder">请选择结束时间</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">会议主题</text>
+      <input class="form-input" placeholder="请输入会议主题" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit" disabled="{{submitting || !isLoggedIn}}">
+    {{submitting ? '提交中...' : '提交预约'}}
+  </button>
+</view>

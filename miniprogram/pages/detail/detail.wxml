@@ -1,0 +1,75 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{room}}">
+    <view wx:if="{{room.images && room.images.length > 0}}" class="image-swiper">
+      <swiper indicator-dots="{{true}}" autoplay="{{true}}" circular="{{true}}" interval="3000">
+        <swiper-item wx:for="{{room.images}}" wx:key="id">
+          <image src="{{item.image_url}}" mode="aspectFill" class="swiper-image" />
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <view class="room-header">
+      <view class="room-name">{{room.name}}</view>
+      <view wx:if="{{room.need_approval}}" class="need-approval">需要审批</view>
+      <view class="room-location">📍 {{room.location}}</view>
+    </view>
+
+    <view wx:if="{{room.equipment && room.equipment.length > 0}}" class="equipment-section">
+      <view class="section-title">设备配置</view>
+      <view class="equipment-list">
+        <view wx:for="{{room.equipment}}" wx:key="id" class="equipment-tag">
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">基本信息</view>
+      <view class="info-row">
+        <text class="info-label">容纳人数</text>
+        <text class="info-value">{{room.capacity}} 人</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">可预约时间</text>
+        <text class="info-value">{{room.available_time_start}} - {{room.available_time_end}}</text>
+      </view>
+      <view wx:if="{{room.description}}" class="info-row">
+        <text class="info-label">描述</text>
+        <text class="info-value desc">{{room.description}}</text>
+      </view>
+    </view>
+
+    <view class="date-section">
+      <text class="section-title">查看预约情况</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text>{{selectedDate}}</text>
+          <text class="picker-arrow">更换日期 ▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="reservation-section">
+      <text class="section-title">当日预约 ({{reservations.length}})</text>
+      <view wx:if="{{reservations.length === 0}}" class="empty-tip">
+        <text>该日期暂无预约</text>
+      </view>
+      <view wx:else>
+        <view wx:for="{{reservations}}" wx:key="id" class="reservation-item">
+          <view class="res-time">{{item.start_time}} - {{item.end_time}}</view>
+          <view class="res-title">{{item.title}}</view>
+          <view class="res-user">预约人: {{item.user_name}}</view>
+          <view class="res-status status-{{item.status}}">{{item.status_display}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="reserve-btn-wrap">
+      <button class="reserve-btn" bindtap="goToReserve">立即预约</button>
+    </view>
+  </view>
+</view>

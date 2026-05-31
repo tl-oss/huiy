@@ -1,0 +1,49 @@
+<view class="container">
+  <view wx:if="{{!isLoggedIn}}" class="login-section">
+    <text class="login-icon">📅</text>
+    <text class="login-title">我的预约</text>
+    <text class="login-tip">登录后查看您的预约记录</text>
+    <button class="login-btn" bindtap="onLogin">微信登录</button>
+  </view>
+
+  <view wx:else>
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{reservations.length === 0}}" class="empty-tip">
+      <text class="empty-icon">📭</text>
+      <text>暂无预约记录</text>
+    </view>
+
+    <view wx:else class="reservation-list">
+      <view wx:for="{{reservations}}" wx:key="id" class="reservation-card {{item.status === 'cancelled' || item.status === 'rejected' ? 'cancelled' : ''}}">
+        <view class="card-header">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-status status-{{item.status}}">{{item.status_display}}</text>
+        </view>
+        <view class="card-body">
+          <view class="card-info">
+            <text>📍 {{item.room_name}} ({{item.room_location}})</text>
+          </view>
+          <view class="card-info">
+            <text>📅 {{item.date}}</text>
+          </view>
+          <view class="card-info">
+            <text>🕐 {{item.start_time}} - {{item.end_time}}</text>
+          </view>
+          <view wx:if="{{item.status === 'rejected' && item.reject_reason}}" class="card-info reject-reason">
+            <text>❌ {{item.reject_reason}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.status === 'approved' || item.status === 'pending'}}" class="card-footer">
+          <button
+            class="cancel-btn"
+            data-id="{{item.id}}"
+            bindtap="onCancelReservation"
+          >取消预约</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

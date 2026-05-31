@@ -1,0 +1,63 @@
+<view class="container">
+  <view wx:if="{{!isAdmin}}" class="no-permission">
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    <view wx:else class="permission-section">
+      <text class="permission-icon">🔒</text>
+      <text class="permission-title">管理员审批</text>
+      <text class="permission-tip">此功能仅对管理员开放</text>
+      <button class="login-btn" bindtap="onLogin">微信登录验证</button>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{reservations.length === 0}}" class="empty-tip">
+      <text class="empty-icon">✅</text>
+      <text>暂无待审批预约</text>
+    </view>
+
+    <view wx:else class="reservation-list">
+      <view class="header-info">
+        <text>待审批预约 ({{reservations.length}})</text>
+      </view>
+
+      <view wx:for="{{reservations}}" wx:key="id" class="reservation-card">
+        <view class="card-header">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-status">待审批</text>
+        </view>
+        <view class="card-body">
+          <view class="card-info">
+            <text>👤 {{item.user_name}}</text>
+            <text wx:if="{{item.user_phone}}" class="phone">{{item.user_phone}}</text>
+          </view>
+          <view class="card-info">
+            <text>📍 {{item.room_name}} ({{item.room_location}})</text>
+          </view>
+          <view class="card-info">
+            <text>📅 {{item.date}}  {{item.start_time}} - {{item.end_time}}</text>
+          </view>
+        </view>
+        <view class="card-actions">
+          <button
+            class="action-btn reject-btn"
+            data-id="{{item.id}}"
+            bindtap="onReject"
+            disabled="{{processingId === item.id}}"
+          >拒绝</button>
+          <button
+            class="action-btn approve-btn"
+            data-id="{{item.id}}"
+            bindtap="onApprove"
+            disabled="{{processingId === item.id}}"
+          >通过</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
